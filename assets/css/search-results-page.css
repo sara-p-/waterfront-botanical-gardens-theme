@@ -1,0 +1,13 @@
+/* SEARCH RESULTS PAGE */
+
+/* ************** General ************** */
+/* Page container */
+.search.search-results .search-results-page-content {
+  padding-top: 112px;
+}
+
+@media screen and (max-width: 782px) {
+  .search.search-results {
+    padding-top: 81px;
+  }
+}

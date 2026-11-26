@@ -18,4 +18,10 @@ add_action( 'enqueue_block_assets', function () {
         array(),
         filemtime( $dir . '/assets/css/global.css' )
     );
+    wp_enqueue_style(
+        'search-results-page',
+        $uri . '/assets/css/search-results-page.css',
+        array(),
+        filemtime( $dir . '/assets/css/search-results-page.css' )
+    );
 } );
