@@ -19,9 +19,9 @@ add_action( 'enqueue_block_assets', function () {
         filemtime( $dir . '/assets/css/global.css' )
     );
     wp_enqueue_style(
-        'search-results-page',
-        $uri . '/assets/css/search-results-page.css',
+        'search',
+        $uri . '/assets/css/search.css',
         array(),
-        filemtime( $dir . '/assets/css/search-results-page.css' )
+        filemtime( $dir . '/assets/css/search.css' )
     );
 } );

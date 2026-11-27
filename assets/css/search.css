@@ -1,0 +1,87 @@
+/* ************** SEARCH BAR STYLING ************** */
+header {
+  /* Search Button */
+  button.wp-block-search__button {
+    height: fit-content;
+    border-radius: 0;
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+  /* Search Wrapper */
+  div.wp-block-search__inside-wrapper {
+    align-items: center;
+  }
+  /* Search Input */
+  input.wp-block-search__input {
+    border-radius: 24px;
+    border: 2px solid var(--wp--preset--color--dark-green);
+    &::-webkit-search-cancel-button {
+      -webkit-appearance: none; /* removes the native icon so you can restyle it */
+      appearance: none;
+      height: 1em;
+      width: 1em;
+      cursor: pointer;
+      background: currentColor;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+    }
+  }
+}
+
+/* ************** SEARCH BAR TRANSITION IN HEADER ************** */
+/* Set up transition animation for the Main Nav (which should disappear when the search button is clicked */
+header {
+  nav[aria-label='Main Nav'] {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    /* flex: 0 0 373px; 
+    min-width: 0;
+    overflow: hidden;
+    transition:
+      flex-basis 300ms ease,
+      visibility 0s 300ms,
+      padding 300ms ease; */
+  }
+}
+
+/* Transform menus when the search button is clicked */
+header:has(.wp-block-search__button[aria-expanded='true']) {
+  /* Hide Main Nav */
+  nav[aria-label='Main Nav'] {
+    /* flex-basis: 0;
+    padding-inline: 0; 
+    border-width: 0;
+    visibility: hidden; */
+    display: none;
+  }
+
+  /* Make room for the search bar to stretch */
+  div.wp-container-core-group-is-layout-8f05d63f {
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  div.utility-nav__container {
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  form[role='search'] {
+    width: stretch;
+  }
+}
+
+/* ************** SEARCH RESULTS PAGE ************** */
+/* Page container */
+.search.search-results .search-results-page-content {
+  padding-top: 112px;
+}
+
+@media screen and (max-width: 782px) {
+  .search.search-results {
+    padding-top: 81px;
+  }
+}
