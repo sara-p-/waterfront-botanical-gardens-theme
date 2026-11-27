@@ -24,4 +24,10 @@ add_action( 'enqueue_block_assets', function () {
         array(),
         filemtime( $dir . '/assets/css/search.css' )
     );
+    wp_enqueue_style(
+        'forminator-styling',
+        $uri . '/assets/css/forminator-styling.css',
+        array(),
+        filemtime( $dir . '/assets/css/forminator-styling.css' )
+    );
 } );

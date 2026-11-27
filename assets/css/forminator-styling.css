@@ -1,0 +1,134 @@
+/* ******************* GENERAL ****************** */
+form.forminator-ui {
+  margin: 0px !important;
+}
+
+/* ******************* LABELS ****************** */
+/* Hide the labels but keep them visible to screen readers */
+form label.forminator-label {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* ******************* INPUTS/TEXTAREA ****************** */
+form input.forminator-input,
+form textarea.forminator-textarea {
+  background-color: var(--wp--preset--color--cream);
+  color: var(--wp--preset--color--dark-green);
+  padding: 16px 16px !important;
+  border-radius: 30px !important;
+  border: 1px solid var(--wp--preset--color--dark-green);
+
+  &::placeholder {
+    font-weight: 400 !important;
+    color: var(--wp--preset--color--dark-green);
+    font-size: 1rem;
+  }
+}
+
+/* ******************* SELECT DROPDOWN ****************** */
+form span.forminator-select span[role='combobox'] {
+  background-color: var(--wp--preset--color--cream);
+  color: var(--wp--preset--color--dark-green);
+  padding: 8px 16px !important;
+  border-radius: 30px !important;
+  border: 1px solid var(--wp--preset--color--dark-green) !important;
+
+  span[role='textbox'] {
+    padding: 0px !important;
+    & > span {
+      font-weight: 400 !important;
+      color: var(--wp--preset--color--dark-green);
+      font-size: 1rem;
+    }
+  }
+}
+
+@media screen and (max-width: 782px) {
+  form span.forminator-select span[role='combobox'] {
+    span[role='textbox'] {
+      & > span {
+        font-size: 12px !important;
+      }
+    }
+  }
+}
+
+/* Dropdown Part */
+body
+  span.forminator-select.forminator-select-dropdown-container--open
+  span.forminator-select-dropdown.forminator-dropdown--default {
+  padding: 0px !important;
+  border-radius: 30px !important;
+
+  ul[role='listbox'] {
+    border-radius: 30px !important;
+
+    li[role='option'] {
+      /* border-radius: 30px !important; */
+      font-weight: 400 !important;
+      color: var(--wp--preset--color--dark-green) !important;
+      font-size: 1rem;
+      border-bottom: 1px solid var(--wp--preset--color--dark-green);
+    }
+  }
+}
+
+/* ******************* LAYOUT ****************** */
+/* Space between the rows */
+form div.forminator-row {
+  margin-bottom: 15px !important;
+}
+
+form div.forminator-row.forminator-no-margin {
+  margin-bottom: 0px !important;
+}
+/* Space below First/Last Name columns */
+form div.forminator-row.forminator-no-margin div.forminator-col {
+  margin-bottom: 0px !important;
+}
+
+@media screen and (max-width: 782px) {
+  /* Space below First/Last Name columns */
+  form
+    div.forminator-row.forminator-no-margin
+    div.forminator-col:first-of-type {
+    margin-bottom: 15px !important;
+  }
+}
+
+/* ******************* BUTTON ****************** */
+form button.forminator-button {
+  background-color: var(--wp--preset--color--light-green);
+  border-radius: 30px !important;
+  border-color: var(--wp--preset--color--light-green);
+  border-width: 1px;
+  color: var(--wp--preset--color--dark-green);
+  font-family: var(--wp--preset--font-family--gotham);
+  font-size: var(--wp--preset--font-size--button-size) !important;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.36px;
+  line-height: 1;
+  padding-top: 12px;
+  padding-right: var(--wp--preset--spacing--32) !important;
+  padding-bottom: 12px;
+  padding-left: var(--wp--preset--spacing--32) !important;
+  text-decoration: none;
+  text-transform: inherit;
+  box-shadow: none !important;
+
+  &:hover {
+    background-color: var(--wp--preset--color--dark-green);
+    border-color: var(--wp--preset--color--dark-green);
+    color: var(--wp--preset--color--light-green);
+  }
+}
