@@ -351,7 +351,9 @@
           "fontFamily": "var(--wp--preset--font-family--gotham)",
           "fontSize": "var(--wp--preset--font-size--heading-six)",
           "letterSpacing": "1.6px",
-          "lineHeight": "1.2"
+          "lineHeight": "1.2",
+          "textTransform": "uppercase",
+          "fontWeight": "450"
         }
       },
       "heading": {
