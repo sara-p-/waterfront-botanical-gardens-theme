@@ -1,6 +1,21 @@
 /*---------------- General Header --------------*/
+/* Fixed Header */
 header {
   z-index: 99;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+/* Sit content beneath header */
+main .entry-content {
+  margin-top: 112px;
+}
+
+.admin-bar {
+  header {
+    top: 32px;
+  }
 }
 
 /* Header links hover/focus color */
@@ -49,7 +64,24 @@ header a.utility-nav__link {
   }
 }
 
-/*---------------- Mega Menu Toggle States --------------*/
+/***************** Mega Menu *********************/
+/* Position the circle pattern in the panel */
+.circle-pattern__container {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+/* Position the social nav and info container in the panel */
+.social-nav__container {
+  position: absolute;
+  width: 360px;
+  right: var(--wp--preset--spacing--32);
+  bottom: var(--wp--preset--spacing--32);
+}
+
+/* Hide the (mobile) Main Menu on desktop */
+
+/******************* Mega Menu Toggle States ********************/
 /* Header toggle state background */
 header
   .header-container:has(
@@ -80,41 +112,90 @@ header
 
 /*---------------- Header Logos --------------*/
 /* Mobile logos - hide on desktop, unless it's in the editor (where it should show) */
-body:not(.wp-admin, .editor-styles-wrapper) {
-  .logo__mobile,
-  .logo__mobile-green {
-    display: none;
+/* body:not(.wp-admin, .editor-styles-wrapper) {
+  header
+    .header-container:has(
+      .wbg-mega-menu button.wbg-mega-menu__toggle[aria-expanded='false']
+    ),
+  .header-container:has(
+      .wbg-mega-menu button.wbg-mega-menu__toggle[aria-expanded='true']
+    ) {
+    .logo-mobile--light,
+    .logo--mobile--dark {
+      display: none;
+      margin: 0;
+    }
+  }
+} */
+
+body:has(.wp-admin, .editor-styles-wrapper) {
+  header
+    .header-container:has(
+      .wbg-mega-menu button.wbg-mega-menu__toggle[aria-expanded='false']
+    ),
+  .header-container:has(
+      .wbg-mega-menu button.wbg-mega-menu__toggle[aria-expanded='true']
+    ) {
+    .logo-mobile--light,
+    .logo--mobile--dark {
+      display: block;
+      margin: 0;
+    }
   }
 }
 
-body .logo {
-  display: block;
+/* Show dark desktop logo when the menu is not expanded */
+header
+  .header-container:has(
+    .wbg-mega-menu button.wbg-mega-menu__toggle[aria-expanded='false']
+  ) {
+  .logo-desktop--dark {
+    display: block;
+  }
+  .logo-desktop--light {
+    display: none;
+    margin: 0;
+  }
 }
 
-body .logo--light {
-  display: none;
-  margin: 0;
-}
-
-/* Show certain logos depending on the toggle state of the mega menu */
+/* Show light desktop logo when menu is expanded */
 header
   .header-container:has(
     .wbg-mega-menu button.wbg-mega-menu__toggle[aria-expanded='true']
   ) {
-  .logo {
+  .logo-mobile--dark,
+  .logo-mobile--light {
     display: none;
   }
-  .logo--light {
+  .logo-desktop--dark {
+    display: none;
+  }
+  .logo-desktop--light {
     display: block;
+    margin: 0;
+  }
+}
+
+/* Show dark desktop logo when menu is closed */
+header
+  .header-container:has(
+    .wbg-mega-menu button.wbg-mega-menu__toggle[aria-expanded='false']
+  ) {
+  .logo-mobile--dark,
+  .logo-mobile--light {
+    display: none;
+  }
+  .logo-desktop--dark {
+    display: block;
+  }
+  .logo-desktop--light {
+    display: none;
+    margin: 0;
   }
 }
 
 /*---------------- Media Queries --------------*/
-@media screen and (max-width: 960px) {
-  header nav[aria-label='Main Nav'] {
-    display: none;
-  }
-
+@media screen and (max-width: 1352px) {
   header a.utility-nav__link {
     width: 18px;
   }
@@ -134,8 +215,44 @@ header
     }
   }
 
-  body .logo,
-  body .logo--light {
+  /* Show dark desktop logo when the menu is not expanded */
+  header
+    .header-container:has(
+      .wbg-mega-menu button.wbg-mega-menu__toggle[aria-expanded='false']
+    ) {
+    .logo-desktop--dark,
+    .logo-desktop--light {
+      display: none;
+    }
+    .logo-mobile--dark {
+      display: block;
+      margin: 0;
+    }
+    .logo-mobile--light {
+      display: none;
+    }
+  }
+
+  header
+    .header-container:has(
+      .wbg-mega-menu button.wbg-mega-menu__toggle[aria-expanded='true']
+    ) {
+    .logo-desktop--dark,
+    .logo-desktop--light {
+      display: none;
+    }
+    .logo-mobile--dark {
+      display: none;
+    }
+    .logo-mobile--light {
+      display: block;
+      margin: 0;
+    }
+  }
+}
+
+@media screen and (max-width: 973px) {
+  header nav[aria-label='Main Nav'] {
     display: none;
   }
 }

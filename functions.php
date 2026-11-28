@@ -30,4 +30,35 @@ add_action( 'enqueue_block_assets', function () {
         array(),
         filemtime( $dir . '/assets/css/forminator-styling.css' )
     );
+    wp_enqueue_style(
+        'icons',
+        $uri . '/assets/css/icons.css',
+        array(),
+        filemtime( $dir . '/assets/css/icons.css' )
+    );
 } );
+
+
+/**
+ * Insert inline SVG icons into Navigation links.
+ * Add a class like "icon-leaf" to a link to load /icons/leaf.svg.
+ */
+function wbg_nav_icon( $html, $block ) {
+    $classes = $block['attrs']['className'] ?? '';
+
+    if ( ! preg_match( '/\bicon-([a-z0-9-]+)/', $classes, $m ) ) {
+        return $html;
+    }
+
+    $file = get_theme_file_path( "assets/icons/{$m[1]}.svg" );
+    if ( ! file_exists( $file ) ) {
+        return $html;
+    }
+
+    $svg = '<span class="menu-icon" aria-hidden="true">' . file_get_contents( $file ) . '</span>';
+
+    // Put the icon just inside the first link (or submenu toggle button).
+    return preg_replace( '/(<(?:a|button)\b[^>]*>)/', '$1' . $svg, $html, 1 );
+}
+add_filter( 'render_block_core/navigation-link', 'wbg_nav_icon', 10, 2 );
+add_filter( 'render_block_core/navigation-submenu', 'wbg_nav_icon', 10, 2 );
