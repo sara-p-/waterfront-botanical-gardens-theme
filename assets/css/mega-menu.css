@@ -1,0 +1,194 @@
+/* ************** GENERAL ************** */
+/* Panel */
+.wbg-mega-menu__panel {
+  background-color: var(--wp--preset--color--dark-green);
+}
+
+/* Circle Pattern */
+/* Position the circle pattern in the panel */
+.circle-pattern__container {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: block;
+}
+.circle-pattern-white__container {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: none;
+}
+
+/* Social Nav */
+/* Position the social nav and info container in the panel */
+.social-nav__container {
+  position: absolute;
+  right: var(--wp--preset--spacing--32);
+  bottom: var(--wp--preset--spacing--32);
+
+  .info-stack {
+    color: var(--wp--preset--color--cream);
+  }
+}
+
+/* ************** NAV ITEMS ************** */
+/* Mega Menu Nav Items */
+.wbg-mega-menu
+  .wp-block-navigation
+  .has-child
+  .wp-block-navigation__submenu-container {
+  box-shadow: none;
+  border: none;
+}
+
+.wbg-mega-menu
+  .wp-block-navigation
+  .has-child
+  .wp-block-navigation__submenu-container
+  > .wp-block-navigation-item
+  > .wp-block-navigation-item__content {
+  font-size: clamp(0.85rem, calc(1.057rem + 0.341vw), 1.31rem);
+  padding: 0.5rem;
+  padding-left: clamp(0rem, calc(-5.825rem + 11.933vw), 3.125rem);
+  font-family: var(--wp--preset--font-family--inter);
+  letter-spacing: -0.231px;
+  font-style: normal;
+}
+
+/* Parent Nav Item in the Mega Menu */
+.wbg-mega-menu:has(.wp-block-navigation-submenu__toggle[aria-expanded='true'])
+  .wp-block-navigation
+  .wp-block-navigation-item {
+  flex-wrap: wrap;
+  /* Child submenu in the mega menu */
+  & .wp-block-navigation__submenu-container {
+    flex-basis: 100%;
+    position: relative;
+  }
+}
+
+.wbg-mega-menu
+  nav
+  ul:not(.wp-block-navigation__submenu-container)
+  > li.wp-block-navigation-item {
+  /* letter-spacing: -2.892px; */
+}
+
+/* Child submenu in the mega menu */
+.wbg-mega-menu nav {
+  line-height: 1;
+}
+
+.wbg-mega-menu
+  .wp-block-navigation:not(.has-background)
+  .wp-block-navigation__submenu-container {
+  background-color: transparent;
+}
+
+.wbg-mega-menu .wp-block-navigation .wp-block-navigation-item {
+  background-color: transparent;
+}
+
+/* **************** SOCIAL MENU/ICONS ******************* */
+nav[aria-label='Social Icon Menu'] {
+  .wp-block-navigation-item__content {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+
+  span.wp-block-navigation-item__label {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  .menu-icon {
+    display: inline-flex;
+  }
+
+  .menu-icon svg {
+    width: 47px;
+    height: 47px;
+    fill: var(--wp--preset--color--white);
+  }
+}
+
+/* HOVER/FOCUS */
+nav[aria-label='Social Icon Menu'] {
+  .wp-block-navigation-item__content:hover,
+  .wp-block-navigation-item__content:focus {
+    .menu-icon svg {
+      fill: var(--wp--preset--color--light-green);
+    }
+  }
+}
+
+/* *************** MOBILE STYLES ************** */
+/* On mobile, all the colors change */
+@media screen and (max-width: 782px) {
+  /* Panel */
+  .wbg-mega-menu__panel {
+    background-color: var(--wp--preset--color--light-green);
+  }
+
+  /* Mega Menu Submenu Items */
+  .wbg-mega-menu
+    .wp-block-navigation
+    .has-child
+    .wp-block-navigation__submenu-container
+    > .wp-block-navigation-item
+    > .wp-block-navigation-item__content {
+    font-size: 14px;
+    padding: 6px 1rem;
+  }
+
+  /* extra top padding on mobile to clear the close button */
+  .wbg-mega-menu__content {
+    padding-top: 24px;
+  }
+
+  /* Circle Pattern */
+  .circle-pattern__container {
+    display: none;
+  }
+  .circle-pattern-white__container {
+    display: block;
+  }
+
+  /* Nav items */
+  .wbg-mega-menu .wp-block-navigation {
+    .wp-block-navigation-item__content,
+    .wp-block-navigation__submenu-icon {
+      color: var(--wp--preset--color--dark-green);
+    }
+  }
+
+  /* Info at bottom of menu */
+  .info-stack {
+    color: var(--wp--preset--color--dark-green) !important;
+  }
+
+  /* Social menu */
+  nav[aria-label='Social Icon Menu'] .menu-icon svg {
+    width: 32px;
+    height: 32px;
+    fill: var(--wp--preset--color--dark-green);
+  }
+  /* HOVER/FOCUS */
+  nav[aria-label='Social Icon Menu'] {
+    .wp-block-navigation-item__content:hover,
+    .wp-block-navigation-item__content:focus {
+      .menu-icon svg {
+        fill: var(--wp--preset--color--cream);
+      }
+    }
+  }
+}

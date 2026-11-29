@@ -31,10 +31,10 @@ add_action( 'enqueue_block_assets', function () {
         filemtime( $dir . '/assets/css/forminator-styling.css' )
     );
     wp_enqueue_style(
-        'icons',
-        $uri . '/assets/css/icons.css',
+        'mega-menu',
+        $uri . '/assets/css/mega-menu.css',
         array(),
-        filemtime( $dir . '/assets/css/icons.css' )
+        filemtime( $dir . '/assets/css/mega-menu.css' )
     );
 } );
 

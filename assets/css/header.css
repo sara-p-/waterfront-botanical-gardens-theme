@@ -64,21 +64,6 @@ header a.utility-nav__link {
   }
 }
 
-/***************** Mega Menu *********************/
-/* Position the circle pattern in the panel */
-.circle-pattern__container {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-}
-/* Position the social nav and info container in the panel */
-.social-nav__container {
-  position: absolute;
-  width: 360px;
-  right: var(--wp--preset--spacing--32);
-  bottom: var(--wp--preset--spacing--32);
-}
-
 /* Hide the (mobile) Main Menu on desktop */
 
 /******************* Mega Menu Toggle States ********************/
@@ -112,22 +97,6 @@ header
 
 /*---------------- Header Logos --------------*/
 /* Mobile logos - hide on desktop, unless it's in the editor (where it should show) */
-/* body:not(.wp-admin, .editor-styles-wrapper) {
-  header
-    .header-container:has(
-      .wbg-mega-menu button.wbg-mega-menu__toggle[aria-expanded='false']
-    ),
-  .header-container:has(
-      .wbg-mega-menu button.wbg-mega-menu__toggle[aria-expanded='true']
-    ) {
-    .logo-mobile--light,
-    .logo--mobile--dark {
-      display: none;
-      margin: 0;
-    }
-  }
-} */
-
 body:has(.wp-admin, .editor-styles-wrapper) {
   header
     .header-container:has(
@@ -194,6 +163,11 @@ header
   }
 }
 
+/* Mobile Main Nav (that sits above the mega menu nav) */
+.main-nav__mobile {
+  display: none;
+}
+
 /*---------------- Media Queries --------------*/
 @media screen and (max-width: 1352px) {
   header a.utility-nav__link {
@@ -226,7 +200,6 @@ header
     }
     .logo-mobile--dark {
       display: block;
-      margin: 0;
     }
     .logo-mobile--light {
       display: none;
@@ -246,7 +219,6 @@ header
     }
     .logo-mobile--light {
       display: block;
-      margin: 0;
     }
   }
 }
@@ -254,5 +226,47 @@ header
 @media screen and (max-width: 973px) {
   header nav[aria-label='Main Nav'] {
     display: none;
+  }
+  /* Main nav (above the mega menu nav) */
+  .main-nav__mobile {
+    display: flex;
+  }
+}
+
+@media screen and (max-width: 782px) {
+  /* Button */
+  /* Change colors for expanded mobile menu */
+  .wbg-mega-menu__toggle[aria-expanded='true'].wp-element-button {
+    background-color: var(--wp--preset--color--cream);
+    color: var(--wp--preset--color--dark-green);
+    border: 1px solid var(--wp--preset--color--light-green);
+  }
+
+  /* Header toggle state background */
+  header
+    .header-container:has(
+      .wbg-mega-menu button.wbg-mega-menu__toggle[aria-expanded='true']
+    ) {
+    background-color: var(--wp--preset--color--light-green) !important;
+
+    /* Utility Nav Links (including search) */
+    & a.utility-nav__link > svg,
+    &
+      .wp-block-search.wp-block-search__button-only
+      .wp-block-search__button
+      > svg.search-icon {
+      fill: var(--wp--preset--color--dark-green);
+      &:hover,
+      &:focus {
+        fill: var(--wp--preset--color--cream);
+      }
+    }
+    /* Logo */
+    .logo-mobile--dark {
+      display: block;
+    }
+    .logo-mobile--light {
+      display: none;
+    }
   }
 }
