@@ -1,0 +1,75 @@
+/* ************* GENERAL **************** */
+/* ************* FOOTER MENUS **************** */
+/* Menu Titles */
+.footer-nav-item {
+  font-size: 30px;
+
+  a {
+    text-decoration: none;
+  }
+}
+
+/* newsletter title size */
+.newsletter-title {
+  font-size: 30px;
+}
+
+/* get the columns to span full width on tablet */
+@media screen and (max-width: 1215px) {
+  .footer-col-three,
+  .footer-col-one,
+  .footer-col-two {
+    width: 100%;
+  }
+}
+/* get the columns to span full width on mobile */
+@media screen and (max-width: 782px) {
+  .footer-menu-column,
+  .footer-col-three,
+  .footer-newsletter-col {
+    width: 100%;
+  }
+}
+
+/* ************* NEWSLETTER SIGNUP **************** */
+footer form .forminator-row.forminator-no-margin .forminator-col:first-child {
+  margin-bottom: 15px !important;
+}
+
+footer .footer-newsletter-col {
+  width: 100%;
+}
+
+/* ************* SOCIAL ICONS **************** */
+footer {
+  nav[aria-label='Social Icon Menu 2'] {
+    .wp-block-navigation-item__content {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+    }
+
+    span.wp-block-navigation-item__label {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      clip-path: inset(50%) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+
+    .menu-icon {
+      display: inline-flex;
+    }
+
+    .menu-icon svg {
+      width: 47px;
+      height: 47px;
+      fill: var(--wp--preset--color--light-green);
+    }
+  }
+}

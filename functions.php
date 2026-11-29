@@ -36,6 +36,12 @@ add_action( 'enqueue_block_assets', function () {
         array(),
         filemtime( $dir . '/assets/css/mega-menu.css' )
     );
+    wp_enqueue_style(
+        'footer',
+        $uri . '/assets/css/footer.css',
+        array(),
+        filemtime( $dir . '/assets/css/footer.css' )
+    );
 } );
 
 
