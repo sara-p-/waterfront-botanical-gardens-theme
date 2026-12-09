@@ -7,7 +7,7 @@
 /* Circle Pattern */
 /* Position the circle pattern in the panel */
 .circle-pattern__container {
-  position: absolute;
+  position: fixed;
   right: 0;
   bottom: 0;
   display: block;
@@ -17,18 +17,6 @@
   left: 0;
   bottom: 0;
   display: none;
-}
-
-/* Social Nav */
-/* Position the social nav and info container in the panel */
-.social-nav__container {
-  position: absolute;
-  right: var(--wp--preset--spacing--32);
-  bottom: var(--wp--preset--spacing--32);
-
-  .info-stack {
-    color: var(--wp--preset--color--cream);
-  }
 }
 
 /* ************** NAV ITEMS ************** */
@@ -53,6 +41,7 @@
   font-family: var(--wp--preset--font-family--inter);
   letter-spacing: -0.231px;
   font-style: normal;
+  color: var(--wp--preset--color--light-green);
 }
 
 /* Parent Nav Item in the Mega Menu */
@@ -90,6 +79,19 @@
 }
 
 /* **************** SOCIAL MENU/ICONS ******************* */
+
+/* Social Nav */
+/* Position the social nav and info container in the panel */
+.social-nav__container {
+  position: fixed;
+  right: var(--wp--preset--spacing--32);
+  bottom: var(--wp--preset--spacing--32);
+
+  .info-stack {
+    color: var(--wp--preset--color--cream);
+  }
+}
+
 .wbg-mega-menu {
   nav[aria-label='Social Icon Menu'] {
     .wp-block-navigation-item__content {
@@ -137,9 +139,9 @@ nav[aria-label='Social Icon Menu'] {
 /* On mobile, all the colors change */
 @media screen and (max-width: 782px) {
   /* Panel */
-  .wbg-mega-menu__panel {
+  /* .wbg-mega-menu__panel {
     background-color: var(--wp--preset--color--light-green);
-  }
+  } */
 
   /* Mega Menu Submenu Items */
   .wbg-mega-menu
@@ -155,6 +157,11 @@ nav[aria-label='Social Icon Menu'] {
   /* extra top padding on mobile to clear the close button */
   .wbg-mega-menu__content {
     padding-top: 24px;
+    height: calc(100vh - 230px);
+    position: fixed;
+    left: 0;
+    width: 100%;
+    overflow: scroll;
   }
 
   /* Circle Pattern */
@@ -162,40 +169,29 @@ nav[aria-label='Social Icon Menu'] {
     display: none;
   }
   .circle-pattern-white__container {
-    display: block;
+    display: none;
   }
 
   /* Nav items */
-  .wbg-mega-menu .wp-block-navigation {
-    .wp-block-navigation-item__content,
-    .wp-block-navigation__submenu-icon {
-      color: var(--wp--preset--color--dark-green);
-    }
-  }
-
   .wbg-mega-menu .main-nav__mobile {
     padding-inline: 24px;
     margin-bottom: 24px;
   }
 
-  /* Info at bottom of menu */
-  .info-stack {
-    color: var(--wp--preset--color--dark-green) !important;
+  /* Social Nav */
+  /* Position the social nav and info container in the panel */
+  .social-nav__container {
+    position: fixed;
+    right: auto;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: var(--wp--preset--color--green);
+    padding: 1rem;
+    z-index: 1;
   }
-
-  /* Social menu */
   .wbg-mega-menu nav[aria-label='Social Icon Menu'] .menu-icon svg {
     width: 32px;
     height: 32px;
-    fill: var(--wp--preset--color--dark-green);
-  }
-  /* HOVER/FOCUS */
-  nav[aria-label='Social Icon Menu'] {
-    .wp-block-navigation-item__content:hover,
-    .wp-block-navigation-item__content:focus {
-      .menu-icon svg {
-        fill: var(--wp--preset--color--cream);
-      }
-    }
   }
 }

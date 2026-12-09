@@ -325,7 +325,8 @@
       "h3": {
         "typography": {
           "fontSize": "var(--wp--preset--font-size--heading-three)",
-          "lineHeight": "1.04"
+          "lineHeight": "1.04",
+          "fontWeight": "400"
         }
       },
       "h4": {

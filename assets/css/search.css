@@ -4,6 +4,7 @@
 .wp-block-search__inside-wrapper {
   border: none;
   background: transparent;
+  gap: 12px;
 }
 
 input.wp-block-search__input {

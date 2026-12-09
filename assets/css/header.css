@@ -64,6 +64,56 @@ header a.utility-nav__link {
   }
 }
 
+/* ************* Utility Nav **************** */
+header {
+  nav[aria-label='Utility Nav'] {
+    flex: 1;
+    .wp-block-navigation-item__content {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+    }
+
+    span.wp-block-navigation-item__label {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      clip-path: inset(50%) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+
+    .menu-icon {
+      display: inline-flex;
+    }
+
+    .menu-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--wp--preset--color--dark-green);
+    }
+
+    /* Hide the Search Page icon on desktop */
+    .icon-search {
+      display: none;
+    }
+  }
+
+  /* HOVER/FOCUS */
+  nav[aria-label='Utility Nav'] {
+    .wp-block-navigation-item__content:hover,
+    .wp-block-navigation-item__content:focus {
+      .menu-icon svg {
+        fill: var(--wp--preset--color--light-green);
+      }
+    }
+  }
+}
+
 /* Hide the (mobile) Main Menu on desktop */
 
 /******************* Mega Menu Toggle States ********************/
@@ -91,6 +141,12 @@ header
     &:hover,
     &:focus {
       fill: var(--wp--preset--color--cream);
+    }
+  }
+
+  nav[aria-label='Utility Nav'] {
+    .menu-icon svg {
+      fill: var(--wp--preset--color--light-green);
     }
   }
 }
@@ -170,15 +226,9 @@ header
 
 /*---------------- Media Queries --------------*/
 @media screen and (max-width: 1352px) {
-  header a.utility-nav__link {
-    width: 18px;
-  }
-
-  header
-    .wp-block-search.wp-block-search__button-only
-    .wp-block-search__button
-    > svg.search-icon {
-    min-width: 24px;
+  /* Sit content beneath header */
+  main .entry-content {
+    margin-top: 97px;
   }
 
   body:not(.wp-admin, .editor-styles-wrapper) {
@@ -231,9 +281,39 @@ header
   .main-nav__mobile {
     display: flex;
   }
+  /* Search Icon switch (to the fake search button. Only the link to the search page should show */
+  header
+    .wp-block-search.wp-block-search__button-only
+    .wp-block-search__button {
+    display: none;
+  }
+  header {
+    nav[aria-label='Utility Nav'] {
+      /* Show the Search Page icon on tablet/mobile */
+      .icon-search {
+        display: flex;
+      }
+    }
+  }
 }
 
 @media screen and (max-width: 782px) {
+  /* Utility Nav Icon Sizes */
+  header {
+    nav[aria-label='Utility Nav'] {
+      .menu-icon svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+
+  header
+    .wp-block-search.wp-block-search__button-only
+    .wp-block-search__button
+    > svg.search-icon {
+    min-width: 24px;
+  }
   /* Button */
   /* Change colors for expanded mobile menu */
   .wbg-mega-menu__toggle[aria-expanded='true'].wp-element-button {
@@ -247,7 +327,7 @@ header
     .header-container:has(
       .wbg-mega-menu button.wbg-mega-menu__toggle[aria-expanded='true']
     ) {
-    background-color: var(--wp--preset--color--light-green) !important;
+    /* background-color: var(--wp--preset--color--light-green) !important; */
 
     /* Utility Nav Links (including search) */
     & a.utility-nav__link > svg,
@@ -255,18 +335,18 @@ header
       .wp-block-search.wp-block-search__button-only
       .wp-block-search__button
       > svg.search-icon {
-      fill: var(--wp--preset--color--dark-green);
+      /* fill: var(--wp--preset--color--dark-green); */
       &:hover,
       &:focus {
-        fill: var(--wp--preset--color--cream);
+        /* fill: var(--wp--preset--color--cream); */
       }
     }
     /* Logo */
     .logo-mobile--dark {
-      display: block;
+      display: none;
     }
     .logo-mobile--light {
-      display: none;
+      display: block;
     }
   }
 }
