@@ -239,6 +239,11 @@
           "name": "Mega Menu Item",
           "size": "clamp(1.88rem, calc(-0.943rem + 9.393vw), 6.03rem)",
           "slug": "mega-menu-font-size"
+        },
+        {
+          "name": "Post Title",
+          "size": "clamp(1.875rem, calc(0.536rem + 5.952vw), 5rem)",
+          "slug": "post-title-font-size"
         }
       ]
     },
@@ -312,7 +317,8 @@
       },
       "h1": {
         "typography": {
-          "fontSize": "var(--wp--preset--font-size--heading-one)"
+          "fontSize": "var(--wp--preset--font-size--heading-one)",
+          "fontWeight": "400"
         }
       },
       "h2": {

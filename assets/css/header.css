@@ -8,7 +8,7 @@ header {
   width: 100%;
 }
 /* Sit content beneath header */
-main .entry-content {
+body:not(.single) main .entry-content {
   margin-top: 112px;
 }
 
