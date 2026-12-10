@@ -104,12 +104,14 @@ header:has(.wp-block-search__button[aria-expanded='true']) {
 
 /* ************** SEARCH RESULTS PAGE ************** */
 /* Page container */
-.search.search-results .search-results-page-content {
-  padding-top: 112px;
-}
 
 @media screen and (max-width: 782px) {
-  .search.search-results {
-    padding-top: 81px;
+  .search.search-results .wp-block-search__inside-wrapper {
+    flex-direction: column;
+
+    & > * {
+      width: 100%;
+      margin: 0;
+    }
   }
 }

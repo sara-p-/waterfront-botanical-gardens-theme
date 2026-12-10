@@ -7,16 +7,6 @@ header {
   left: 0;
   width: 100%;
 }
-/* Sit content beneath header */
-body:not(.single) main .entry-content {
-  margin-top: 112px;
-}
-
-.admin-bar {
-  header {
-    top: 32px;
-  }
-}
 
 /* Header links hover/focus color */
 header {
