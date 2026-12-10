@@ -11,12 +11,14 @@
   right: 0;
   bottom: 0;
   display: block;
+  pointer-events: none;
 }
 .circle-pattern-white__container {
   position: absolute;
   left: 0;
   bottom: 0;
   display: none;
+  pointer-events: none;
 }
 
 /* ************** NAV ITEMS ************** */
