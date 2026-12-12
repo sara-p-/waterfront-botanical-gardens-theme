@@ -267,6 +267,25 @@
               "color": "var(--wp--preset--color--dark-green)",
               "background": "var(--wp--preset--color--cream)",
               "width": "1px"
+            },
+            "css": "&:hover, &:focus { background-color: var(--wp--preset--color--dark-green); color: var(--wp--preset--color--light-green); border-color: var(--wp--preset--color--dark-green); }",
+            ":hover": {
+              "color": {
+                "background": "var(--wp--preset--color--dark-green)",
+                "text": "var(--wp--preset--color--light-green)"
+              },
+              "border": {
+                "color": "var(--wp--preset--color--dark-green)"
+              }
+            },
+            ":focus": {
+              "color": {
+                "background": "var(--wp--preset--color--dark-green)",
+                "text": "var(--wp--preset--color--cream)"
+              },
+              "border": {
+                "color": "var(--wp--preset--color--dark-green)"
+              }
             }
           }
         }

@@ -68,3 +68,9 @@ function wbg_nav_icon( $html, $block ) {
 }
 add_filter( 'render_block_core/navigation-link', 'wbg_nav_icon', 10, 2 );
 add_filter( 'render_block_core/navigation-submenu', 'wbg_nav_icon', 10, 2 );
+
+
+// Adding a shortcode for the date. For use in the footer for the copyright
+add_shortcode( 'year', function() {
+    return date_i18n( 'Y' );
+} );

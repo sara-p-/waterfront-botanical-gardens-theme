@@ -13,16 +13,21 @@
   display: block;
   pointer-events: none;
 }
-.circle-pattern-white__container {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  display: none;
-  pointer-events: none;
-}
 
 /* ************** NAV ITEMS ************** */
 /* Mega Menu Nav Items */
+.wbg-mega-menu .wp-block-navigation .wp-block-navigation-item {
+  background-color: transparent;
+}
+
+.wbg-mega-menu .wp-block-navigation .wp-block-navigation-item a {
+  &:hover,
+  &:focus-visible {
+    color: var(--wp--preset--color--light-green);
+  }
+}
+
+/* Submenu Items */
 .wbg-mega-menu
   .wp-block-navigation
   .has-child
@@ -44,6 +49,10 @@
   letter-spacing: -0.231px;
   font-style: normal;
   color: var(--wp--preset--color--light-green);
+  &:hover,
+  &:focus-visible {
+    font-weight: 600;
+  }
 }
 
 /* Parent Nav Item in the Mega Menu */
@@ -73,10 +82,6 @@
 .wbg-mega-menu
   .wp-block-navigation:not(.has-background)
   .wp-block-navigation__submenu-container {
-  background-color: transparent;
-}
-
-.wbg-mega-menu .wp-block-navigation .wp-block-navigation-item {
   background-color: transparent;
 }
 
