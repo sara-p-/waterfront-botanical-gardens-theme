@@ -1,5 +1,8 @@
 <?php
 
+// Include helper scripts
+require_once __DIR__ . '/inc/restrict-patterns.php';
+
 
 // Header utility nav (front end + editor)
 add_action( 'enqueue_block_assets', function () {
