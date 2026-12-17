@@ -1,0 +1,71 @@
+/* General */
+form#wordfly-form {
+  width: 100%;
+  .wordfly__col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  /* Labels */
+  label.wordfly__label {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  /* Inputs */
+  input.wordfly__input {
+    background-color: var(--wp--preset--color--cream);
+    color: var(--wp--preset--color--dark-green);
+    font-family: var(--wp--preset--font-family--gotham);
+    padding: 16px 16px;
+    border-radius: 30px;
+    font-size: 1rem;
+    border: 1px solid var(--wp--preset--color--dark-green);
+
+    &::placeholder {
+      font-weight: 400 !important;
+      font-family: var(--wp--preset--font-family--gotham);
+      color: var(--wp--preset--color--dark-green);
+      font-size: 1rem;
+    }
+  }
+
+  /* Buttons */
+  button.wordfly__button {
+    appearance: none;
+    cursor: pointer;
+    background-color: var(--wp--preset--color--light-green);
+    border-radius: 30px !important;
+    border: none !important;
+    border-image: none !important;
+    color: var(--wp--preset--color--dark-green);
+    font-family: var(--wp--preset--font-family--gotham);
+    font-size: var(--wp--preset--font-size--button-size) !important;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0.36px;
+    line-height: 1;
+    padding-top: 12px;
+    padding-right: var(--wp--preset--spacing--32) !important;
+    padding-bottom: 12px;
+    padding-left: var(--wp--preset--spacing--32) !important;
+    text-decoration: none;
+    text-transform: inherit;
+    box-shadow: none !important;
+    width: fit-content;
+
+    &:hover {
+      background-color: var(--wp--preset--color--dark-green);
+      border: none;
+      color: var(--wp--preset--color--light-green);
+    }
+  }
+}

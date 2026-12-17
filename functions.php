@@ -34,6 +34,12 @@ add_action( 'enqueue_block_assets', function () {
         filemtime( $dir . '/assets/css/forminator-styling.css' )
     );
     wp_enqueue_style(
+        'wordfly-form-styling',
+        $uri . '/assets/css/wordfly-form-styling.css',
+        array(),
+        filemtime( $dir . '/assets/css/wordfly-form-styling.css' )
+    );
+    wp_enqueue_style(
         'mega-menu',
         $uri . '/assets/css/mega-menu.css',
         array(),
