@@ -118,6 +118,7 @@
           "fontFace": [
             {
               "fontFamily": "\"DM Serif Display\"",
+              "fontDisplay": "swap",
               "fontStyle": "italic",
               "fontWeight": "400",
               "src": [
@@ -126,6 +127,7 @@
             },
             {
               "fontFamily": "\"DM Serif Display\"",
+              "fontDisplay": "swap",
               "fontStyle": "normal",
               "fontWeight": "400",
               "src": [
@@ -141,33 +143,53 @@
           "fontFace": [
             {
               "fontFamily": "Gotham",
+              "fontDisplay": "swap",
               "fontStyle": "normal",
               "fontWeight": "350",
-              "src": ["file:./assets/fonts/gotham/gotham-350-normal.otf"]
+              "src": [
+                "file:./assets/fonts/gotham/gotham-350-normal.woff2",
+                "file:./assets/fonts/gotham/gotham-350-normal.otf"
+              ]
             },
             {
               "fontFamily": "Gotham",
+              "fontDisplay": "swap",
               "fontStyle": "normal",
               "fontWeight": "325",
-              "src": ["file:./assets/fonts/gotham/gotham-325-normal.otf"]
+              "src": [
+                "file:./assets/fonts/gotham/gotham-325-normal.woff2",
+                "file:./assets/fonts/gotham/gotham-325-normal.otf"
+              ]
             },
             {
               "fontFamily": "Gotham",
+              "fontDisplay": "swap",
               "fontStyle": "normal",
               "fontWeight": "450",
-              "src": ["file:./assets/fonts/gotham/gotham-450-normal.otf"]
+              "src": [
+                "file:./assets/fonts/gotham/gotham-450-normal.woff2",
+                "file:./assets/fonts/gotham/gotham-450-normal.otf"
+              ]
             },
             {
               "fontFamily": "Gotham",
+              "fontDisplay": "swap",
               "fontStyle": "italic",
               "fontWeight": "400",
-              "src": ["file:./assets/fonts/gotham/gotham-400-italic.otf"]
+              "src": [
+                "file:./assets/fonts/gotham/gotham-400-italic.woff2",
+                "file:./assets/fonts/gotham/gotham-400-italic.otf"
+              ]
             },
             {
               "fontFamily": "Gotham",
+              "fontDisplay": "swap",
               "fontStyle": "normal",
               "fontWeight": "400",
-              "src": ["file:./assets/fonts/gotham/gotham-400-normal.otf"]
+              "src": [
+                "file:./assets/fonts/gotham/gotham-400-normal.woff2",
+                "file:./assets/fonts/gotham/gotham-400-normal.otf"
+              ]
             }
           ],
           "fontFamily": "Gotham",
@@ -178,12 +200,14 @@
           "fontFace": [
             {
               "fontFamily": "Inter",
+              "fontDisplay": "swap",
               "fontStyle": "normal",
               "fontWeight": "800",
               "src": ["file:./assets/fonts/inter/inter-800-normal.woff2"]
             },
             {
               "fontFamily": "Inter",
+              "fontDisplay": "swap",
               "fontStyle": "normal",
               "fontWeight": "400",
               "src": ["file:./assets/fonts/inter/inter-400-normal.woff2"]
