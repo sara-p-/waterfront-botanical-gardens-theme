@@ -54,6 +54,18 @@ add_action( 'enqueue_block_assets', function () {
 } );
 
 
+// Add JS to preselect certain options on the Contact Form, based on the page the user is on
+add_action( 'wp_enqueue_scripts', function () {
+    wp_enqueue_script(
+        'wbg-forminator-preselect',
+        get_theme_file_uri( 'assets/js/forminator-preselect.js' ),
+        array(),
+        '1.0.0',
+        array( 'in_footer' => true, 'strategy' => 'defer' )
+    );
+} );
+
+
 /**
  * Insert inline SVG icons into Navigation links.
  * Add a class like "icon-leaf" to a link to load /icons/leaf.svg.
