@@ -9,14 +9,15 @@
   // A path also covers its subpages; the longest match wins,
   // so '/events/weddings/' can override '/events/'.
   var departmentByPage = {
-    '/support/volunteer-opportunities/': 'volunteer',
-    '/learn/field-trips/': 'field-trips',
-    '/visit/accessibility/': 'accessibility',
-    '/events/community-engagement/': 'community-engagement',
-    '/visit/professional-photography/': 'photography',
+    '/learn/field-trips/': 'Field-Trips',
+    '/visit/accessibility/': 'Accessibility',
+    '/events/community-engagement/': 'Community-Engagement',
+    '/visit/': 'Visits',
+    '/visit/professional-photography/': 'Photography',
     '/reserve-the-gardens/': 'reserve-the-gardens',
-    '/support/sponsorship/': 'sponsorship-opportunities',
-    '/media-enquiries/': 'media-enquiries',
+    '/support/sponsorship/': 'Sponsorship-Opportunities',
+    '/support/volunteer-opportunities/': 'Volunteer',
+    '/media-enquiries/': 'Media-Enquiries',
   }
 
   var FIELD_NAME = 'select-1' // the dropdown's field ID in Forminator
